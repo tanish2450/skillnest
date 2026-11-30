@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard · SkillNest</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Shared layout: the sidebar and top bar are filled in by js/ui.js -->
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop"></div>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content" id="content">
+        <!-- Tabs are also reachable from the sidebar (admin.html#books etc.) -->
+        <div class="tabs" role="tablist" id="admin-tabs">
+          <button class="tab" role="tab" data-tab="overview" type="button">Overview</button>
+          <button class="tab" role="tab" data-tab="users" type="button">Users</button>
+          <button class="tab" role="tab" data-tab="books" type="button">Books</button>
+          <button class="tab" role="tab" data-tab="borrows" type="button">Borrowed</button>
+          <button class="tab" role="tab" data-tab="resources" type="button">Resources</button>
+          <button class="tab" role="tab" data-tab="stats" type="button">Skill Stats</button>
+        </div>
+        <div id="admin-panel"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts: sample data -> recommender -> mock API -> shared UI -> charts -> this page -->
+  <script src="js/data.js"></script>
+  <script src="js/recommender.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

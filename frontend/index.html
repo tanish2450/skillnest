@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillNest – Smart Student Learning & Digital Library</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Top navigation for visitors -->
+  <header class="landing-nav">
+    <a class="brand" href="index.html"><span class="brand-logo">S</span> SkillNest</a>
+    <nav class="row" id="landing-actions">
+      <a class="btn btn-ghost" href="login.html">Log in</a>
+      <a class="btn" href="register.html">Get started</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge badge-primary" style="margin-bottom:14px">For engineering students</span>
+      <h1>Track your skills, find the right books, and follow a clear learning path.</h1>
+      <p>SkillNest brings your skill tracker, learning goals and the college digital library into one place, with smart recommendations for what to learn next.</p>
+      <div class="row" style="justify-content:center">
+        <a class="btn" href="register.html">Create a free account</a>
+        <a class="btn btn-outline" href="login.html">I already have an account</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 style="text-align:center;margin-bottom:24px">Everything you need to grow</h2>
+      <div class="grid grid-3" id="features"></div>
+    </section>
+
+    <section class="section">
+      <div class="card ai-banner">
+        <h2>Example: from "I want to be a Full-Stack Developer" to a plan</h2>
+        <p class="muted">You know HTML and CSS (Advanced) and JavaScript (Intermediate). SkillNest suggests:</p>
+        <div class="mini-roadmap" style="margin:14px 0">
+          <span class="step done">HTML</span><span class="arrow">→</span>
+          <span class="step done">CSS</span><span class="arrow">→</span>
+          <span class="step done">JavaScript</span><span class="arrow">→</span>
+          <span class="step">Git</span><span class="arrow">→</span>
+          <span class="step">Node.js</span><span class="arrow">→</span>
+          <span class="step">Express</span><span class="arrow">→</span>
+          <span class="step">MongoDB</span><span class="arrow">→</span>
+          <span class="step">Full-Stack Project</span>
+        </div>
+        <a class="btn" href="register.html">Build my roadmap</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">SkillNest · 2nd-year engineering project · Frontend prototype (Stage 1)</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/recommender.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    // Feature cards (kept in JS so the list is easy to edit)
+    const features = [
+      { icon: "zap", title: "Skill Tracker", text: "Add skills, set your proficiency and track progress with clear progress bars." },
+      { icon: "target", title: "Learning Goals", text: "Set goals with target dates and mark them complete as you go." },
+      { icon: "bookOpen", title: "Digital Library", text: "Search the catalogue, check availability, borrow and return books." },
+      { icon: "star", title: "Smart Recommendations", text: "Get suggested skills, books and resources based on your goal." },
+      { icon: "map", title: "Learning Roadmap", text: "Follow a step-by-step path and tick off each skill." },
+      { icon: "chart", title: "Your Statistics", text: "See your average progress, books read and goals completed." }
+    ];
+    document.getElementById("features").innerHTML = features.map(f => `
+      <div class="card feature">
+        <div class="stat-icon">${UI.icon(f.icon)}</div>
+        <h3>${f.title}</h3>
+        <p class="muted" style="margin:0">${f.text}</p>
+      </div>`).join("");
+
+    // If the visitor is already logged in, offer a shortcut to their dashboard
+    if (API.isLoggedIn()) {
+      API.getProfile().then(user => {
+        document.getElementById("landing-actions").innerHTML =
+          `<a class="btn" href="${user.role === "admin" ? "admin.html" : "dashboard.html"}">Go to dashboard</a>`;
+      }).catch(() => API.logout());
+    }
+  </script>
+</body>
+</html>

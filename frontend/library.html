@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Library · SkillNest</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Shared layout: the sidebar and top bar are filled in by js/ui.js -->
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop"></div>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content" id="content">
+        <section class="card" style="margin-bottom:18px">
+          <form class="row" id="search-form" role="search">
+            <div class="search">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <label for="search-input" class="sr-only">Search books</label>
+              <input type="search" id="search-input" placeholder="Search by title, author, ISBN or category…">
+            </div>
+            <label class="row small" style="margin:0;font-weight:500">
+              <input type="checkbox" id="available-only" style="width:auto"> Available only
+            </label>
+          </form>
+          <div class="chips" id="category-chips" style="margin-top:14px" role="group" aria-label="Filter by category"></div>
+        </section>
+        <p class="small muted" id="result-count" aria-live="polite"></p>
+        <div class="book-grid" id="book-grid"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts: sample data -> recommender -> mock API -> shared UI -> charts -> this page -->
+  <script src="js/data.js"></script>
+  <script src="js/recommender.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/library.js"></script>
+</body>
+</html>

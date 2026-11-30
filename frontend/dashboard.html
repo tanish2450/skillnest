@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard · SkillNest</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Shared layout: the sidebar and top bar are filled in by js/ui.js -->
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop"></div>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content" id="content">
+        <section class="card" id="welcome" style="margin-bottom:18px"></section>
+
+        <!-- Student statistics -->
+        <section class="grid grid-3 stat-grid" id="stats" style="margin-bottom:18px"></section>
+
+        <div class="grid grid-2" style="margin-bottom:18px">
+          <section class="card">
+            <div class="card-header"><h2>My Skills</h2><a class="btn btn-sm btn-outline" href="skills.html">Manage</a></div>
+            <div id="skills-box"></div>
+          </section>
+          <section class="card">
+            <div class="card-header"><h2>Learning Goals</h2><a class="btn btn-sm btn-outline" href="goals.html">View all</a></div>
+            <div id="goals-box"></div>
+          </section>
+        </div>
+
+        <section class="card" style="margin-bottom:18px">
+          <div class="card-header"><h2>Learning Roadmap</h2><a class="btn btn-sm btn-outline" href="roadmap.html">Open roadmap</a></div>
+          <div id="roadmap-box"></div>
+        </section>
+
+        <div class="grid grid-2" style="margin-bottom:18px">
+          <section class="card">
+            <div class="card-header"><h2>Recommended Skills</h2><a class="btn btn-sm btn-outline" href="recommendations.html">Details</a></div>
+            <div id="rec-skills-box"></div>
+          </section>
+          <section class="card">
+            <div class="card-header"><h2>Recommended Books</h2><a class="btn btn-sm btn-outline" href="library.html">Library</a></div>
+            <div id="rec-books-box"></div>
+          </section>
+        </div>
+
+        <div class="grid grid-2">
+          <section class="card">
+            <div class="card-header"><h2>Recently Borrowed</h2><a class="btn btn-sm btn-outline" href="my-books.html">My Books</a></div>
+            <div id="borrowed-box"></div>
+          </section>
+          <section class="card">
+            <div class="card-header"><h2>Goal Status</h2></div>
+            <div id="goal-chart"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts: sample data -> recommender -> mock API -> shared UI -> charts -> this page -->
+  <script src="js/data.js"></script>
+  <script src="js/recommender.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

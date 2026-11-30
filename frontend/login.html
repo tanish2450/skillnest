@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in · SkillNest</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-side">
+      <a class="brand" href="index.html"><span class="brand-logo">S</span> SkillNest</a>
+      <div>
+        <h2>Welcome back!</h2>
+        <p>Pick up where you left off: your skills, goals and borrowed books are waiting.</p>
+      </div>
+      <p class="small">Smart Student Learning & Digital Library</p>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <h1>Log in</h1>
+        <p class="muted">Use your college email and password.</p>
+
+        <!-- Demo accounts (created by "npm run seed" in the backend) -->
+        <div class="demo-box">
+          <strong>Demo accounts</strong><br>
+          Student: student@skillnest.com / student123<br>
+          Admin: admin@skillnest.com / admin123<br>
+          <div class="row">
+            <button type="button" class="btn btn-sm btn-outline" data-demo="student">Fill student</button>
+            <button type="button" class="btn btn-sm btn-outline" data-demo="admin">Fill admin</button>
+          </div>
+        </div>
+
+        <div class="alert alert-error hidden" id="form-error" role="alert"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@college.edu">
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" placeholder="••••••">
+          </div>
+          <button type="submit" class="btn btn-block" id="submit-btn">Log in</button>
+        </form>
+
+        <p class="small muted" style="margin-top:16px">New to SkillNest? <a href="register.html">Create an account</a></p>
+        <p class="small"><a href="index.html">← Back to home</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/recommender.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

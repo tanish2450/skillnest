@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recommendations · SkillNest</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Shared layout: the sidebar and top bar are filled in by js/ui.js -->
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop"></div>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content" id="content">
+        <section class="card ai-banner" style="margin-bottom:18px">
+          <div class="row between">
+            <div>
+              <h2 style="margin-bottom:4px">Smart Recommendations</h2>
+              <p class="muted" style="margin:0">Based on your skills, proficiency, learning goal and borrowing history.</p>
+            </div>
+            <form class="row" id="generate-form">
+              <label for="goal-select" class="sr-only">Learning goal</label>
+              <select id="goal-select" style="width:auto;min-width:220px"></select>
+              <button class="btn" type="submit" id="generate-btn">Generate</button>
+            </form>
+          </div>
+        </section>
+        <div id="rec-box"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts: sample data -> recommender -> mock API -> shared UI -> charts -> this page -->
+  <script src="js/data.js"></script>
+  <script src="js/recommender.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/recommendations.js"></script>
+</body>
+</html>

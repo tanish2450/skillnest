@@ -1,0 +1,8 @@
+{
+  "name": "skillnest",
+  "private": true,
+  "description": "SkillNest – Smart Student Learning & Digital Library. The app lives in backend/ and frontend/; this file only tells Vercel which Node.js version to use.",
+  "engines": {
+    "node": "22.x"
+  }
+}

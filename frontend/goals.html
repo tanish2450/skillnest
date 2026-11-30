@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Goals · SkillNest</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Shared layout: the sidebar and top bar are filled in by js/ui.js -->
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop"></div>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content" id="content">
+        <div class="row between" style="margin-bottom:16px">
+          <div class="chips" id="goal-filter" role="group" aria-label="Filter goals">
+            <button class="chip active" data-filter="all" type="button">All</button>
+            <button class="chip" data-filter="in-progress" type="button">In progress</button>
+            <button class="chip" data-filter="completed" type="button">Completed</button>
+          </div>
+          <button class="btn" id="add-goal-btn" type="button">+ New goal</button>
+        </div>
+        <div class="grid grid-3" id="goal-list"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts: sample data -> recommender -> mock API -> shared UI -> charts -> this page -->
+  <script src="js/data.js"></script>
+  <script src="js/recommender.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/goals.js"></script>
+</body>
+</html>

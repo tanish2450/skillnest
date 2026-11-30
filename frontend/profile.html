@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile · SkillNest</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Shared layout: the sidebar and top bar are filled in by js/ui.js -->
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop"></div>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content" id="content">
+        <div class="grid grid-2">
+          <section class="card" id="profile-summary"></section>
+          <section class="card">
+            <h2>Edit profile</h2>
+            <div class="alert hidden" id="profile-msg" role="status"></div>
+            <form id="profile-form" novalidate>
+              <div class="form-group">
+                <label for="name">Full name</label>
+                <input id="name" name="name" autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" name="email" disabled>
+                <div class="hint">Email cannot be changed.</div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="department">Department</label>
+                  <input id="department" name="department">
+                </div>
+                <div class="form-group" id="semester-group">
+                  <label for="semester">Semester</label>
+                  <select id="semester" name="semester">
+                    <option>1</option><option>2</option><option>3</option><option>4</option>
+                    <option>5</option><option>6</option><option>7</option><option>8</option>
+                  </select>
+                </div>
+              </div>
+              <h3 style="margin-top:8px">Change password <span class="small muted">(optional)</span></h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="currentPassword">Current password</label>
+                  <input type="password" id="currentPassword" name="currentPassword" autocomplete="current-password">
+                </div>
+                <div class="form-group">
+                  <label for="newPassword">New password</label>
+                  <input type="password" id="newPassword" name="newPassword" autocomplete="new-password">
+                </div>
+              </div>
+              <button class="btn" type="submit" id="save-btn">Save changes</button>
+            </form>
+          </section>
+        </div>
+        <section class="card" style="margin-top:18px">
+          <h2>Prototype tools</h2>
+          <p class="muted small">All data in this prototype is saved in your browser. Reset it to restore the original sample data.</p>
+          <button class="btn btn-outline" type="button" id="reset-btn">Reset demo data</button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts: sample data -> recommender -> mock API -> shared UI -> charts -> this page -->
+  <script src="js/data.js"></script>
+  <script src="js/recommender.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

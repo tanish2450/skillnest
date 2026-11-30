@@ -1,0 +1,15 @@
+# Dependencies (re-created with "npm install")
+node_modules/
+
+# Secrets – NEVER commit these
+.env
+.env.*
+!.env.example
+
+# Vercel CLI folder
+.vercel
+
+# Logs / OS files
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Roadmap · SkillNest</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Shared layout: the sidebar and top bar are filled in by js/ui.js -->
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-backdrop"></div>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content" id="content">
+        <section class="card" style="margin-bottom:18px">
+          <div class="row between">
+            <div>
+              <h2 id="track-title" style="margin-bottom:4px">Your roadmap</h2>
+              <p class="muted small" style="margin:0">Follow the steps in order. Mark each skill as completed when you're confident with it.</p>
+            </div>
+            <div class="row">
+              <label for="track-select" class="small muted" style="margin:0">Track</label>
+              <select id="track-select" style="width:auto"></select>
+            </div>
+          </div>
+          <div style="margin-top:16px">
+            <div class="row between small"><span>Overall progress</span><strong id="rm-pct">0%</strong></div>
+            <div id="rm-bar" style="margin-top:6px"></div>
+          </div>
+        </section>
+        <section class="card">
+          <div class="roadmap" id="roadmap"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts: sample data -> recommender -> mock API -> shared UI -> charts -> this page -->
+  <script src="js/data.js"></script>
+  <script src="js/recommender.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/roadmap.js"></script>
+</body>
+</html>
