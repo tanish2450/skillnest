@@ -5,6 +5,8 @@ library and rule-based "AI" recommendations.
 
 **Live app:** https://skillnest-six-zeta.vercel.app · **API health:** https://skillnest-six-zeta.vercel.app/api/health
 
+**Online reader:** every library book is linked to a free, legally published online book on the same topic (e.g. *Eloquent JavaScript*, *Pro Git*, *Think Python*). While a student has the book borrowed, **My Books → Read** opens it inside SkillNest (`read.html`); returning the book locks it again. Admins can preview it and edit the link in **Admin → Books**.
+
 **Current stage: 4 – Authentication** (bcrypt password hashing, JWT login, role checks).
 Login, registration, profile and the admin *Users* tab use the real backend and
 MongoDB Atlas. The other features still use the frontend's sample data until they

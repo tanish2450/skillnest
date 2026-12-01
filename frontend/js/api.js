@@ -25,7 +25,7 @@ const API = (function () {
   function loadDB() {
     try {
       const saved = localStorage.getItem(DB_KEY);
-      if (saved) return JSON.parse(saved);
+      if (saved) return addReadingLinks(JSON.parse(saved));
     } catch (e) { /* corrupted or blocked storage -> fall back to seed data */ }
     const fresh = JSON.parse(JSON.stringify(SEED_DATA)); // deep copy
     saveDB(fresh);
@@ -33,6 +33,17 @@ const API = (function () {
   }
   function saveDB(db) {
     try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) { /* ignore */ }
+  }
+  // Data saved before the online reader existed has no reading links:
+  // copy them from the sample data (only for books that don't have one yet).
+  function addReadingLinks(db) {
+    (db.books || []).forEach(b => {
+      if (b.readUrl !== undefined) return;
+      const seed = SEED_DATA.books.find(s => s._id === b._id);
+      b.readUrl = seed ? seed.readUrl : "";
+      b.readTitle = seed ? seed.readTitle : "";
+    });
+    return db;
   }
   function newId(prefix) {
     return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -341,6 +352,17 @@ const API = (function () {
       const total = Number(data.totalCopies), avail = Number(data.availableCopies);
       if (!(Number.isInteger(total) && total >= 0)) fail("Total copies must be a whole number ≥ 0.");
       if (!(Number.isInteger(avail) && avail >= 0 && avail <= total)) fail("Available copies must be between 0 and total copies.");
+      if (data.readUrl && !/^https?:\/\/\S+$/.test(data.readUrl.trim())) fail("Online reading link must start with http:// or https://");
+    },
+
+    // The book fields the admin form can set (shared by create/update)
+    _bookFields(data) {
+      return {
+        title: data.title.trim(), author: data.author.trim(), category: data.category.trim(),
+        description: (data.description || "").trim(), isbn: data.isbn, image: (data.image || "").trim(),
+        totalCopies: Number(data.totalCopies), availableCopies: Number(data.availableCopies),
+        readTitle: (data.readTitle || "").trim(), readUrl: (data.readUrl || "").trim()
+      };
     },
 
     // POST /api/books (admin)
@@ -349,11 +371,7 @@ const API = (function () {
         requireAdmin(db);
         this._validateBook(data);
         if (db.books.some(b => b.isbn === data.isbn)) fail("A book with this ISBN already exists.", 409);
-        const book = {
-          _id: newId("b"), title: data.title.trim(), author: data.author.trim(), category: data.category.trim(),
-          description: (data.description || "").trim(), isbn: data.isbn, image: (data.image || "").trim(),
-          totalCopies: Number(data.totalCopies), availableCopies: Number(data.availableCopies)
-        };
+        const book = { _id: newId("b"), ...this._bookFields(data) };
         db.books.push(book);
         saveDB(db);
         return book;
@@ -368,11 +386,7 @@ const API = (function () {
         if (!book) fail("Book not found.", 404);
         this._validateBook(data);
         if (db.books.some(b => b.isbn === data.isbn && b._id !== id)) fail("Another book already uses this ISBN.", 409);
-        Object.assign(book, {
-          title: data.title.trim(), author: data.author.trim(), category: data.category.trim(),
-          description: (data.description || "").trim(), isbn: data.isbn, image: (data.image || "").trim(),
-          totalCopies: Number(data.totalCopies), availableCopies: Number(data.availableCopies)
-        });
+        Object.assign(book, this._bookFields(data));
         saveDB(db);
         return book;
       });

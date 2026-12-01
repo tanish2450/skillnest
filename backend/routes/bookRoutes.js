@@ -18,6 +18,8 @@ const bookRules = validate({
   isbn: [required("ISBN"), matches(ISBN_PATTERN, "ISBN must be 10–17 digits or hyphens.")],
   description: [isString("Description"), maxLength("Description", 2000)],
   image: [isUrl("Cover image URL")],
+  readUrl: [isUrl("Online reading link"), maxLength("Online reading link", 500)],
+  readTitle: [isString("Online edition title"), maxLength("Online edition title", 150)],
   totalCopies: [required("Total copies"), isInt("Total copies", { min: 0, max: 1000 })],
   availableCopies: [
     required("Available copies"),

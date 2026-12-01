@@ -385,3 +385,19 @@ td .row { flex-wrap: nowrap; }
   .rm-node { width: 100%; }
   .rm-arrow { transform: rotate(90deg); height: 28px; line-height: 28px; }
 }
+
+/* ---------- Online reader (read.html) ---------- */
+.reader-content { max-width: none; }
+.reader-head { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; padding: 14px 18px; }
+.reader-cover { width: 54px; flex: none; }
+.reader-cover .cover-gen .t, .reader-cover .cover-gen .a { display: none; }
+.reader-title { font-size: 1.15rem; margin: 0 0 2px; }
+.reader-meta { margin-top: 6px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.reader-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.reader-frame-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.reader-frame { display: block; width: 100%; height: calc(100vh - 260px); min-height: 420px; border: 0; background: #fff; }
+@media (max-width: 860px) {
+  .reader-head { flex-wrap: wrap; }
+  .reader-actions { width: 100%; justify-content: flex-start; }
+  .reader-frame { height: calc(100vh - 300px); }
+}

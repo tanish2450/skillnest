@@ -72,7 +72,7 @@ const UI = (function () {
   ];
 
   // Pages a logged-in admin may also open (everything else is student-only)
-  const ADMIN_ALLOWED = ["admin", "library", "book", "profile"];
+  const ADMIN_ALLOWED = ["admin", "library", "book", "read", "profile"];
 
   /**
    * Called at the top of every logged-in page.

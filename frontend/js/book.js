@@ -29,15 +29,19 @@
 
   function render(book, active) {
     let action = "";
+    const readLink = `read.html?id=${encodeURIComponent(book._id)}`;
+    const hasOnline = !!book.readUrl;
     if (user.role === "admin") {
-      action = `<a class="btn btn-outline" href="admin.html#books">Manage in admin panel</a>`;
+      action = `<a class="btn btn-outline" href="admin.html#books">Manage in admin panel</a>
+        ${hasOnline ? `<a class="btn btn-ghost" href="${readLink}">${UI.icon("bookOpen")} Preview online edition</a>` : ""}`;
     } else if (active) {
       action = `<div class="alert alert-success" style="margin:0 0 10px">You borrowed this on ${UI.formatDate(active.borrowDate)}.
           Due ${UI.formatDate(active.dueDate)} ${active.status === "overdue" ? "(overdue!)" : ""}</div>
+        ${hasOnline ? `<a class="btn" href="${readLink}">${UI.icon("bookOpen")} Read online</a>` : ""}
         <button class="btn btn-outline" id="return-btn" data-id="${active._id}">Return book</button>`;
     } else if (book.availableCopies > 0) {
       action = `<button class="btn" id="borrow-btn">${UI.icon("book")} Borrow this book</button>
-        <p class="hint">Loan period is 14 days. You can hold up to 3 books.</p>`;
+        <p class="hint">Loan period is 14 days. You can hold up to 3 books.${hasOnline ? " Borrowing also unlocks the free online edition, readable right here in SkillNest." : ""}</p>`;
     } else {
       action = `<button class="btn" disabled>Currently unavailable</button><p class="hint">All copies are borrowed. Check back later.</p>`;
     }

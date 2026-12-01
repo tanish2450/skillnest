@@ -23,7 +23,15 @@ const bookSchema = new mongoose.Schema(
     },
     image: { type: String, trim: true, default: "" }, // empty -> the UI draws a colored cover
     totalCopies: { type: Number, required: true, min: [1, "A book needs at least 1 copy."] },
-    availableCopies: { type: Number, required: true, min: [0, "Available copies cannot be negative."] }
+    availableCopies: { type: Number, required: true, min: [0, "Available copies cannot be negative."] },
+    // Free, legal online edition on the same topic, readable in SkillNest while borrowed
+    readTitle: { type: String, trim: true, maxlength: 150, default: "" },
+    readUrl: {
+      type: String,
+      trim: true,
+      default: "",
+      match: [/^(https?:\/\/\S+)?$/i, "Online reading link must start with http:// or https://"]
+    }
   },
   { timestamps: true }
 );

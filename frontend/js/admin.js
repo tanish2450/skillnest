@@ -248,6 +248,10 @@
         <div class="form-group"><label for="b-desc">Description</label><textarea id="b-desc" name="description">${v("description")}</textarea></div>
         <div class="form-group"><label for="b-img">Cover image URL <span class="muted small">(optional)</span></label>
           <input id="b-img" name="image" value="${v("image")}" placeholder="https://…"></div>
+        <div class="form-group"><label for="b-read">Online reading link <span class="muted small">(optional – a free, legal online edition)</span></label>
+          <input id="b-read" name="readUrl" value="${v("readUrl")}" placeholder="https://…"></div>
+        <div class="form-group"><label for="b-readt">Online edition title <span class="muted small">(optional)</span></label>
+          <input id="b-readt" name="readTitle" value="${v("readTitle")}" placeholder="e.g. Eloquent JavaScript – Marijn Haverbeke"></div>
         <div class="form-row">
           <div class="form-group"><label for="b-total">Total copies</label><input type="number" min="0" id="b-total" name="totalCopies" value="${b ? b.totalCopies : 1}"></div>
           <div class="form-group"><label for="b-avail">Available copies</label><input type="number" min="0" id="b-avail" name="availableCopies" value="${b ? b.availableCopies : 1}"></div>

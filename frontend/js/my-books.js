@@ -44,6 +44,7 @@
                 Due ${UI.formatDate(r.dueDate)} · ${days >= 0 ? days + " days left" : -days + " days overdue"}</div>
             </div>
             ${UI.borrowStatusBadge(r.status)}
+            ${r.book.readUrl ? `<a class="btn btn-sm" href="read.html?id=${encodeURIComponent(r.bookId)}">${UI.icon("bookOpen")} Read</a>` : ""}
             <button class="btn btn-sm btn-outline" data-return="${r._id}">Return</button>
           </div>`;
         }).join("")
