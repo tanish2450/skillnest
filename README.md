@@ -3,6 +3,8 @@
 A student learning platform that combines a skill tracker, learning goals, a digital
 library and rule-based "AI" recommendations.
 
+**Live app:** https://skillnest-six-zeta.vercel.app · **API health:** https://skillnest-six-zeta.vercel.app/api/health
+
 **Current stage: 4 – Authentication** (bcrypt password hashing, JWT login, role checks).
 Login, registration, profile and the admin *Users* tab use the real backend and
 MongoDB Atlas. The other features still use the frontend's sample data until they
