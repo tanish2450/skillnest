@@ -89,7 +89,8 @@ The same code runs locally and on Vercel:
    ```
 3. **Vercel:** *Add New… → Project → Import* your GitHub repo.
    - Framework Preset: **Other**. Root Directory: leave as `./`.
-     `vercel.json` already sets the install and output settings.
+     `vercel.json` already sets the output settings. Vercel installs the dependencies listed in the
+     root `package.json` (the same ones as `backend/package.json`) and bundles them into the API function.
    - **Environment Variables:** add these, copying the values from `backend/.env`:
      | Name | Value |
      |------|-------|
@@ -104,6 +105,9 @@ The same code runs locally and on Vercel:
 If you change an environment variable in Vercel, click *Redeploy* for it to take effect.
 
 **Notes**
+- When you add a backend package, add it to **both** `backend/package.json` and the root
+  `package.json`, otherwise the API on Vercel fails with "Cannot find module".
+- If the API cannot start, `/api/...` answers with the reason (for example a missing `JWT_SECRET`).
 - To reset the data, run `npm run seed` **on your computer**. It uses the same Atlas
   database, so the live site sees the change. Seeding refuses to run with `NODE_ENV=production`.
 - On Vercel the login rate limit counts per server instance, so it is less strict than locally.
@@ -115,7 +119,7 @@ If you change an environment variable in Vercel, click *Redeploy* for it to take
 skillnest/
 ├── README.md
 ├── vercel.json               Vercel: serve frontend/, send /api/* to api/index.js
-├── package.json              only tells Vercel the Node.js version
+├── package.json              Node version + backend dependencies for Vercel (keep in sync with backend/package.json)
 ├── api/
 │   └── index.js              Vercel entry point → backend/app.js
 ├── frontend/                 Stage 1 – HTML/CSS/JS prototype
